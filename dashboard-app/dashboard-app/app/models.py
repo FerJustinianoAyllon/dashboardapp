@@ -2,6 +2,7 @@ import datetime
 from flask_appbuilder import Model
 from sqlalchemy import Boolean, Column, DateTime, Integer, Numeric, String, ForeignKey, Text
 from sqlalchemy.orm import relationship
+from datetime import datetime, UTC
 
 class Categoria(Model):
     __tablename__="categoria"
@@ -10,8 +11,8 @@ class Categoria(Model):
     descripcion = Column(Text, nullable=True)
     imagen = Column(String(255), nullable=True)
     estado = Column(Boolean, nullable=True)
-    creado_en = Column(DateTime, default=datetime.UTC ,nullable=False)
-    actualizado_en = Column(DateTime, default=datetime.UTC, onupdate= datetime.UTC, nullable=False)
+    creado_en = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    actualizado_en = Column(DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC), nullable=False)
     
     productos = relationship(
         "Producto",
@@ -30,8 +31,9 @@ class Producto(Model):
     categoria_id = Column(Integer, ForeignKey("categoria.id"), nullable=False)
     imagen = Column(String(255), nullable=True)
     estado = Column(Boolean, nullable=True)
-    creado_en = Column(DateTime, default=datetime.UTC ,nullable=False)
-    actualizado_en = Column(DateTime, default=datetime.UTC, onupdate= datetime.UTC, nullable=False)
+    creado_en = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    actualizado_en = Column(DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC), nullable=False)
+    
     categorias = relationship(
         "Categoria",
         back_populates="productos"
